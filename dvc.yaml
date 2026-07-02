@@ -1,0 +1,45 @@
+params:
+  - params.yaml
+
+metrics:
+  - reports/metrics.json
+
+plots:
+  - reports/leaderboard.csv:
+      x: model
+      y: mean_cv_roc_auc
+      title: Cross-validated ROC AUC by model
+
+stages:
+  train:
+    cmd: python src/pipeline.py train --params params.yaml
+    deps:
+      - src/pipeline.py
+      - data/train.csv
+      - params.yaml
+    params:
+      - project
+      - data
+      - artifacts
+      - validation
+      - training
+      - preprocessing
+      - models
+    outs:
+      - artifacts
+      - reports
+
+  predict:
+    cmd: python src/pipeline.py predict --params params.yaml
+    deps:
+      - src/pipeline.py
+      - data/test.csv
+      - artifacts/best_model.joblib
+      - artifacts/best_model.json
+      - params.yaml
+    params:
+      - data
+      - artifacts
+    outs:
+      - predictions
+
