@@ -11,11 +11,53 @@ plots:
       title: Cross-validated ROC AUC by model
 
 stages:
+  data_load:
+    cmd: python src/pipeline.py data_load --params params.yaml
+    deps:
+      - src/pipeline.py
+      - src/data
+      - data/train.csv
+      - data/test.csv
+      - params.yaml
+    params:
+      - data
+    outs:
+      - data/raw
+
+  featurize:
+    cmd: python src/pipeline.py featurize --params params.yaml
+    deps:
+      - src/pipeline.py
+      - src/data
+      - src/features
+      - data/raw
+      - params.yaml
+    params:
+      - data
+    outs:
+      - data/features
+
+  data_split:
+    cmd: python src/pipeline.py data_split --params params.yaml
+    deps:
+      - src/pipeline.py
+      - src/data
+      - data/features/train.csv
+      - params.yaml
+    params:
+      - project
+      - data
+    outs:
+      - data/split
+
   train:
     cmd: python src/pipeline.py train --params params.yaml
     deps:
       - src/pipeline.py
-      - data/train.csv
+      - src/data
+      - src/report
+      - src/train
+      - data/split/train.csv
       - params.yaml
     params:
       - project
@@ -27,19 +69,26 @@ stages:
       - models
     outs:
       - artifacts
-      - reports
+      - reports/search
+      - reports/leaderboard.csv
 
-  predict:
-    cmd: python src/pipeline.py predict --params params.yaml
+  evaluate:
+    cmd: python src/pipeline.py evaluate --params params.yaml
     deps:
       - src/pipeline.py
-      - data/test.csv
+      - src/data
+      - src/evaluate
+      - src/train
+      - data/split/test.csv
+      - data/features/inference.csv
       - artifacts/best_model.joblib
       - artifacts/best_model.json
       - params.yaml
     params:
       - data
       - artifacts
+      - validation
+    metrics:
+      - reports/metrics.json
     outs:
       - predictions
-

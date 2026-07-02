@@ -1,0 +1,523 @@
+schema: '2.0'
+stages:
+  data_load:
+    cmd: python src/pipeline.py data_load --params params.yaml
+    deps:
+    - path: data/test.csv
+      hash: md5
+      md5: a0842b8b18c78c5923d8e549b236b579
+      size: 21436306
+    - path: data/train.csv
+      hash: md5
+      md5: 3dbbda6097f07f31e644703b55e4e59f
+      size: 65698328
+    - path: params.yaml
+      hash: md5
+      md5: b4243a5241374c81f5e9d1c178d1a735
+      size: 4634
+    - path: src/data
+      hash: md5
+      md5: cdde27fc5fdf0c607bac75bc50ea3367.dir
+      size: 5409
+      nfiles: 6
+    - path: src/pipeline.py
+      hash: md5
+      md5: e6784b5c760417937a3ee6d37381027c
+      size: 1196
+    params:
+      params.yaml:
+        data:
+          train_path: data/train.csv
+          inference_path: data/test.csv
+          raw_train_path: data/raw/train.csv
+          raw_inference_path: data/raw/inference.csv
+          features_train_path: data/features/train.csv
+          features_inference_path: data/features/inference.csv
+          split_train_path: data/split/train.csv
+          split_test_path: data/split/test.csv
+          test_size: 0.2
+          target_column: y
+          id_column: id
+    outs:
+    - path: data/raw
+      hash: md5
+      md5: bd09313f8bf150c7f69c95d9a0a06000.dir
+      size: 88134636
+      nfiles: 2
+  featurize:
+    cmd: python src/pipeline.py featurize --params params.yaml
+    deps:
+    - path: data/raw
+      hash: md5
+      md5: bd09313f8bf150c7f69c95d9a0a06000.dir
+      size: 88134636
+      nfiles: 2
+    - path: params.yaml
+      hash: md5
+      md5: b4243a5241374c81f5e9d1c178d1a735
+      size: 4634
+    - path: src/data
+      hash: md5
+      md5: cdde27fc5fdf0c607bac75bc50ea3367.dir
+      size: 5409
+      nfiles: 6
+    - path: src/features
+      hash: md5
+      md5: 7d447021836468171929db4f689e29b9.dir
+      size: 5338
+      nfiles: 4
+    - path: src/pipeline.py
+      hash: md5
+      md5: e6784b5c760417937a3ee6d37381027c
+      size: 1196
+    params:
+      params.yaml:
+        data:
+          train_path: data/train.csv
+          inference_path: data/test.csv
+          raw_train_path: data/raw/train.csv
+          raw_inference_path: data/raw/inference.csv
+          features_train_path: data/features/train.csv
+          features_inference_path: data/features/inference.csv
+          split_train_path: data/split/train.csv
+          split_test_path: data/split/test.csv
+          test_size: 0.2
+          target_column: y
+          id_column: id
+    outs:
+    - path: data/features
+      hash: md5
+      md5: 05ac89ce958a377c54527a4bccea8b14.dir
+      size: 92548592
+      nfiles: 2
+  data_split:
+    cmd: python src/pipeline.py data_split --params params.yaml
+    deps:
+    - path: data/features/train.csv
+      hash: md5
+      md5: d15ab3f9f2378118327cd47a2f6e473b
+      size: 69758665
+    - path: params.yaml
+      hash: md5
+      md5: b4243a5241374c81f5e9d1c178d1a735
+      size: 4634
+    - path: src/data
+      hash: md5
+      md5: cdde27fc5fdf0c607bac75bc50ea3367.dir
+      size: 5409
+      nfiles: 6
+    - path: src/pipeline.py
+      hash: md5
+      md5: e6784b5c760417937a3ee6d37381027c
+      size: 1196
+    params:
+      params.yaml:
+        data:
+          train_path: data/train.csv
+          inference_path: data/test.csv
+          raw_train_path: data/raw/train.csv
+          raw_inference_path: data/raw/inference.csv
+          features_train_path: data/features/train.csv
+          features_inference_path: data/features/inference.csv
+          split_train_path: data/split/train.csv
+          split_test_path: data/split/test.csv
+          test_size: 0.2
+          target_column: y
+          id_column: id
+        project:
+          random_state: 42
+    outs:
+    - path: data/split
+      hash: md5
+      md5: 8c95692b4b45a597ede793578e905225.dir
+      size: 69758852
+      nfiles: 2
+  train:
+    cmd: python src/pipeline.py train --params params.yaml
+    deps:
+    - path: data/split/train.csv
+      hash: md5
+      md5: 5e5db75e9439ae40d2ef6f131434ab69
+      size: 55806200
+    - path: params.yaml
+      hash: md5
+      md5: b4243a5241374c81f5e9d1c178d1a735
+      size: 4634
+    - path: src/data
+      hash: md5
+      md5: cdde27fc5fdf0c607bac75bc50ea3367.dir
+      size: 5409
+      nfiles: 6
+    - path: src/pipeline.py
+      hash: md5
+      md5: e6784b5c760417937a3ee6d37381027c
+      size: 1196
+    - path: src/report
+      hash: md5
+      md5: ae0d2cfa76f89ed1e162933e0a06fb72.dir
+      size: 2381
+      nfiles: 4
+    - path: src/train
+      hash: md5
+      md5: 67938a724ff2a095119305250242896d.dir
+      size: 43009
+      nfiles: 4
+    params:
+      params.yaml:
+        artifacts:
+          model_path: artifacts/best_model.joblib
+          metadata_path: artifacts/best_model.json
+          metrics_path: reports/metrics.json
+          leaderboard_path: reports/leaderboard.csv
+          search_results_dir: reports/search
+          predictions_path: predictions/predictions.csv
+        data:
+          train_path: data/train.csv
+          inference_path: data/test.csv
+          raw_train_path: data/raw/train.csv
+          raw_inference_path: data/raw/inference.csv
+          features_train_path: data/features/train.csv
+          features_inference_path: data/features/inference.csv
+          split_train_path: data/split/train.csv
+          split_test_path: data/split/test.csv
+          test_size: 0.2
+          target_column: y
+          id_column: id
+        models:
+          logistic_regression:
+            enabled: true
+            search: grid
+            preprocessor: linear
+            estimator:
+              max_iter: 2000
+              random_state: 42
+            param_grid:
+            - classifier__C:
+              - 0.1
+              - 1.0
+              - 10.0
+              classifier__penalty:
+              - l1
+              - l2
+              classifier__solver:
+              - liblinear
+              classifier__class_weight:
+              - 
+              - balanced
+          svm:
+            enabled: false
+            search: grid
+            preprocessor: linear
+            estimator:
+              probability: true
+              cache_size: 512
+              random_state: 42
+            param_grid:
+            - classifier__kernel:
+              - rbf
+              classifier__C:
+              - 0.5
+              - 1.0
+              - 2.0
+              classifier__gamma:
+              - scale
+              - auto
+              classifier__class_weight:
+              - 
+              - balanced
+          dummy_classifier:
+            enabled: false
+            search: random
+            n_iter: 1
+            preprocessor: none
+            estimator:
+              strategy: most_frequent
+            param_distributions:
+              classifier__strategy:
+              - most_frequent
+          decision_tree:
+            enabled: false
+            search: random
+            n_iter: 12
+            preprocessor: tree
+            estimator:
+              random_state: 42
+            param_distributions:
+              classifier__criterion:
+              - gini
+              - entropy
+              - log_loss
+              classifier__max_depth:
+              - 3
+              - 5
+              - 7
+              - 9
+              - 
+              classifier__min_samples_split:
+              - 2
+              - 5
+              - 10
+              - 20
+              classifier__min_samples_leaf:
+              - 1
+              - 2
+              - 5
+              - 10
+              classifier__class_weight:
+              - 
+              - balanced
+          random_forest:
+            enabled: false
+            search: random
+            n_iter: 12
+            preprocessor: tree
+            estimator:
+              random_state: 42
+              n_jobs: -1
+            param_distributions:
+              classifier__n_estimators:
+              - 200
+              - 400
+              - 600
+              classifier__max_depth:
+              - 5
+              - 10
+              - 20
+              - 
+              classifier__min_samples_split:
+              - 2
+              - 5
+              - 10
+              classifier__min_samples_leaf:
+              - 1
+              - 2
+              - 5
+              classifier__max_features:
+              - sqrt
+              - log2
+              - 
+              classifier__class_weight:
+              - 
+              - balanced
+              - balanced_subsample
+          catboost:
+            enabled: false
+            search: random
+            n_iter: 8
+            preprocessor: catboost_native
+            estimator:
+              loss_function: Logloss
+              eval_metric: AUC
+              verbose: false
+              random_seed: 42
+              thread_count: -1
+              allow_writing_files: false
+            param_distributions:
+              classifier__iterations:
+              - 200
+              - 400
+              classifier__depth:
+              - 4
+              - 6
+              - 8
+              classifier__learning_rate:
+              - 0.03
+              - 0.05
+              - 0.1
+              classifier__l2_leaf_reg:
+              - 1
+              - 3
+              - 5
+              - 7
+          lightgbm:
+            enabled: false
+            search: random
+            n_iter: 10
+            preprocessor: native
+            estimator:
+              objective: binary
+              metric: auc
+              verbosity: -1
+              random_state: 42
+              n_jobs: -1
+            param_distributions:
+              classifier__n_estimators:
+              - 200
+              - 400
+              classifier__learning_rate:
+              - 0.03
+              - 0.05
+              - 0.1
+              classifier__num_leaves:
+              - 31
+              - 63
+              - 127
+              classifier__max_depth:
+              - -1
+              - 5
+              - 10
+              classifier__min_child_samples:
+              - 20
+              - 50
+              - 100
+              classifier__subsample:
+              - 0.8
+              - 1.0
+              classifier__colsample_bytree:
+              - 0.8
+              - 1.0
+          xgboost:
+            enabled: false
+            search: random
+            n_iter: 10
+            preprocessor: native
+            estimator:
+              objective: binary:logistic
+              eval_metric: auc
+              tree_method: hist
+              random_state: 42
+              n_jobs: -1
+            param_distributions:
+              classifier__n_estimators:
+              - 200
+              - 400
+              classifier__max_depth:
+              - 3
+              - 5
+              - 7
+              classifier__learning_rate:
+              - 0.03
+              - 0.1
+              classifier__subsample:
+              - 0.8
+              - 1.0
+              classifier__colsample_bytree:
+              - 0.8
+              - 1.0
+              classifier__min_child_weight:
+              - 1
+              - 5
+              - 10
+        preprocessing:
+          linear:
+            numeric_imputer_strategy: median
+            categorical_imputer_strategy: most_frequent
+            handle_unknown: ignore
+            sparse_output: true
+            scale_numeric: true
+            sparse_threshold: 1.0
+          tree:
+            numeric_imputer_strategy: median
+            categorical_imputer_strategy: most_frequent
+            handle_unknown: ignore
+            sparse_output: true
+            scale_numeric: false
+            encode_categorical: ordinal
+            sparse_threshold: 1.0
+        project:
+          random_state: 42
+        training:
+          search_n_jobs: 1
+          pre_dispatch: 2*n_jobs
+          error_score: raise
+          return_train_score: false
+          verbose: 1
+          default_random_search_n_iter: 12
+        validation:
+          scoring: roc_auc
+          cv:
+            n_splits: 5
+            shuffle: true
+    outs:
+    - path: artifacts
+      hash: md5
+      md5: c7bd47eef362086db6ea92a8ae45f44e.dir
+      size: 8411
+      nfiles: 2
+    - path: reports/leaderboard.csv
+      hash: md5
+      md5: 67a48085185711369db99784d385650f
+      size: 268
+    - path: reports/search
+      hash: md5
+      md5: 0ed869922598c05d1ebad10f049a020c.dir
+      size: 2747
+      nfiles: 1
+  evaluate:
+    cmd: python src/pipeline.py evaluate --params params.yaml
+    deps:
+    - path: artifacts/best_model.joblib
+      hash: md5
+      md5: 18ddcae61e640ebcef9907c0003cee96
+      size: 7350
+    - path: artifacts/best_model.json
+      hash: md5
+      md5: 900945d2d7f62f6f04a8a5b28a3c004f
+      size: 1061
+    - path: data/features/inference.csv
+      hash: md5
+      md5: acb41e5a67a05a9b56012ebd5a8a15e1
+      size: 22789927
+    - path: data/split/test.csv
+      hash: md5
+      md5: ca3bdaea4feb51ff715b407e1a2a422c
+      size: 13952652
+    - path: params.yaml
+      hash: md5
+      md5: b4243a5241374c81f5e9d1c178d1a735
+      size: 4634
+    - path: src/data
+      hash: md5
+      md5: cdde27fc5fdf0c607bac75bc50ea3367.dir
+      size: 5409
+      nfiles: 6
+    - path: src/evaluate
+      hash: md5
+      md5: 89eeaddf841c399570b36b981539c11b.dir
+      size: 7209
+      nfiles: 4
+    - path: src/pipeline.py
+      hash: md5
+      md5: e6784b5c760417937a3ee6d37381027c
+      size: 1196
+    - path: src/train
+      hash: md5
+      md5: 67938a724ff2a095119305250242896d.dir
+      size: 43009
+      nfiles: 4
+    params:
+      params.yaml:
+        artifacts:
+          model_path: artifacts/best_model.joblib
+          metadata_path: artifacts/best_model.json
+          metrics_path: reports/metrics.json
+          leaderboard_path: reports/leaderboard.csv
+          search_results_dir: reports/search
+          predictions_path: predictions/predictions.csv
+        data:
+          train_path: data/train.csv
+          inference_path: data/test.csv
+          raw_train_path: data/raw/train.csv
+          raw_inference_path: data/raw/inference.csv
+          features_train_path: data/features/train.csv
+          features_inference_path: data/features/inference.csv
+          split_train_path: data/split/train.csv
+          split_test_path: data/split/test.csv
+          test_size: 0.2
+          target_column: y
+          id_column: id
+        validation:
+          scoring: roc_auc
+          cv:
+            n_splits: 5
+            shuffle: true
+    outs:
+    - path: predictions
+      hash: md5
+      md5: 46b5deb0f3d9dc37e030fc953df35458.dir
+      size: 7459946
+      nfiles: 1
+    - path: reports/metrics.json
+      hash: md5
+      md5: 9cf36d323989c810a8aab2c9e2f63cd9
+      size: 245

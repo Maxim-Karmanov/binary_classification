@@ -1,0 +1,18 @@
+[project]
+name = "bin-clas-grafana-dvc-evidently"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "catboost>=1.2.8",
+    "dvc[s3]>=3.60.0",
+    "joblib>=1.5.0",
+    "lightgbm>=4.6.0",
+    "numpy>=2.1.0",
+    "pandas>=2.3.0",
+    "pyyaml>=6.0",
+    "scikit-learn>=1.7.1",
+    "scipy>=1.14.0",
+    "xgboost>=3.1.0",
+]

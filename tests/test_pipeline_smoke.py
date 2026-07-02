@@ -11,7 +11,18 @@ import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-from pipeline import predict, train  # noqa: E402
+from pipeline import (  # noqa: E402
+    CatBoostFramePreprocessor,
+    CatBoostNativeClassifier,
+    LightGBMNativeClassifier,
+    NativeCategoryPreprocessor,
+    XGBoostNativeClassifier,
+    data_load,
+    data_split,
+    evaluate,
+    featurize,
+    train,
+)
 
 
 class PipelineSmokeTest(unittest.TestCase):
@@ -43,6 +54,13 @@ class PipelineSmokeTest(unittest.TestCase):
                 "data": {
                     "train_path": str(train_path),
                     "inference_path": str(inference_path),
+                    "raw_train_path": str(root / "data" / "raw" / "train.csv"),
+                    "raw_inference_path": str(root / "data" / "raw" / "inference.csv"),
+                    "features_train_path": str(root / "data" / "features" / "train.csv"),
+                    "features_inference_path": str(root / "data" / "features" / "inference.csv"),
+                    "split_train_path": str(root / "data" / "split" / "train.csv"),
+                    "split_test_path": str(root / "data" / "split" / "test.csv"),
+                    "test_size": 0.2,
                     "target_column": "y",
                     "id_column": "id",
                 },
@@ -81,6 +99,7 @@ class PipelineSmokeTest(unittest.TestCase):
                         "handle_unknown": "ignore",
                         "sparse_output": True,
                         "scale_numeric": False,
+                        "encode_categorical": "ordinal",
                         "sparse_threshold": 1.0,
                     },
                 },
@@ -114,8 +133,11 @@ class PipelineSmokeTest(unittest.TestCase):
             with params_path.open("w", encoding="utf-8") as stream:
                 yaml.safe_dump(params, stream, sort_keys=False)
 
+            data_load(params_path)
+            featurize(params_path)
+            data_split(params_path)
             train(params_path)
-            predict(params_path)
+            evaluate(params_path)
 
             predictions = pd.read_csv(root / "predictions" / "predictions.csv")
             metrics = json.loads((root / "reports" / "metrics.json").read_text(encoding="utf-8"))
@@ -123,8 +145,42 @@ class PipelineSmokeTest(unittest.TestCase):
             self.assertEqual(list(predictions.columns), ["id", "y_pred", "y_score"])
             self.assertEqual(len(predictions), len(inference_frame))
             self.assertIn(metrics["best_model"], {"dummy_classifier", "logistic_regression"})
+            self.assertIn("test_roc_auc", metrics)
+
+    def test_native_estimators_accept_categorical_frames(self) -> None:
+        frame = pd.DataFrame(
+            {
+                "job": ["admin", "tech", "services", "blue-collar"] * 5,
+                "marital": ["single", "married"] * 10,
+                "education": ["primary", "secondary", "tertiary", "unknown"] * 5,
+                "default": ["no", "yes"] * 10,
+                "housing": ["yes", "no"] * 10,
+                "loan": ["no", "yes"] * 10,
+                "contact": ["cellular", "unknown"] * 10,
+                "month": ["jan", "feb", "mar", "apr"] * 5,
+                "poutcome": ["unknown", "success"] * 10,
+                "age": list(range(20, 40)),
+                "balance": list(range(-100, 100, 10)),
+            }
+        )
+        target = pd.Series([0, 1] * 10)
+        categorical = ["job", "marital", "education", "default", "housing", "loan", "contact", "month", "poutcome"]
+        numeric = ["age", "balance"]
+
+        catboost_features = CatBoostFramePreprocessor(categorical, numeric).fit_transform(frame)
+        catboost = CatBoostNativeClassifier(cat_features=categorical, iterations=2, depth=2, verbose=False)
+        catboost.fit(catboost_features, target)
+        self.assertEqual(catboost.predict_proba(catboost_features).shape, (20, 2))
+
+        native_features = NativeCategoryPreprocessor(categorical, numeric).fit_transform(frame)
+        lightgbm = LightGBMNativeClassifier(n_estimators=2, n_jobs=1)
+        lightgbm.fit(native_features, target)
+        self.assertEqual(lightgbm.predict_proba(native_features).shape, (20, 2))
+
+        xgboost = XGBoostNativeClassifier(n_estimators=2, n_jobs=1)
+        xgboost.fit(native_features, target)
+        self.assertEqual(xgboost.predict_proba(native_features).shape, (20, 2))
 
 
 if __name__ == "__main__":
     unittest.main()
-
