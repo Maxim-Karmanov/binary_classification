@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import unittest
+from unittest.mock import patch
 
 import pandas as pd
 
@@ -41,6 +42,20 @@ class PredictAsyncTest(unittest.IsolatedAsyncioTestCase):
                 {"id": 2, "y_pred": 1, "y_score": 0.8},
             ],
         )
+
+    async def test_collect_predictions_can_spread_requests_with_random_delays(self) -> None:
+        delays = []
+
+        async def fake_sleep(delay):
+            delays.append(delay)
+
+        batches = [[{"id": 1}], [{"id": 2}], [{"id": 3}]]
+        with patch("scripts.predict_async.asyncio.sleep", new=fake_sleep):
+            await collect_predictions(FakeClient(), "http://test/predict", batches, concurrency=3, duration=60, seed=1)
+
+        self.assertEqual(len(delays), 3)
+        self.assertTrue(all(0 <= delay <= 60 for delay in delays))
+        self.assertGreater(len(set(delays)), 1)
 
 
 if __name__ == "__main__":

@@ -67,6 +67,7 @@ class ApiTest(unittest.TestCase):
         self.assertIn('http_requests_total{method="POST",path="/predict",status="200"}', metrics)
         self.assertIn('http_requests_total{method="POST",path="/predict",status="422"}', metrics)
         self.assertIn('http_request_duration_seconds_bucket{method="POST",path="/predict",status="200"', metrics)
+        self.assertIn('prediction_responses_total{y_pred="1"}', metrics)
 
 
 if __name__ == "__main__":

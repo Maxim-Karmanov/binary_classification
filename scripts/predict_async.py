@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import argparse
 import asyncio
+import random
 import sys
 from pathlib import Path
 from typing import Any, Iterable
@@ -43,17 +44,26 @@ async def collect_predictions(
     url: str,
     batches: Iterable[list[dict[str, Any]]],
     concurrency: int,
+    duration: float = 0.0,
+    seed: int | None = None,
 ) -> list[dict[str, Any]]:
     if concurrency < 1:
         raise ValueError("concurrency must be positive")
+    if duration < 0:
+        raise ValueError("duration must be non-negative")
 
     semaphore = asyncio.Semaphore(concurrency)
+    batch_list = list(batches)
+    rng = random.Random(seed)
+    delays = [rng.uniform(0, duration) for _ in batch_list] if duration else [0.0 for _ in batch_list]
 
-    async def bounded_post(batch: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    async def bounded_post(batch: list[dict[str, Any]], delay: float) -> list[dict[str, Any]]:
+        if delay:
+            await asyncio.sleep(delay)
         async with semaphore:
             return await post_batch(client, url, batch)
 
-    responses = await asyncio.gather(*(bounded_post(batch) for batch in batches))
+    responses = await asyncio.gather(*(bounded_post(batch, delay) for batch, delay in zip(batch_list, delays, strict=True)))
     return [item for response_items in responses for item in response_items]
 
 
@@ -63,13 +73,15 @@ async def request_predictions(
     batch_size: int,
     concurrency: int,
     timeout: float,
+    duration: float,
+    seed: int | None,
 ) -> list[dict[str, Any]]:
     if not records:
         return []
 
     # ponytail: no retries; add them if /predict is remote or flaky.
     async with httpx.AsyncClient(timeout=timeout) as client:
-        return await collect_predictions(client, url, batched(records, batch_size), concurrency)
+        return await collect_predictions(client, url, batched(records, batch_size), concurrency, duration, seed)
 
 
 def parse_args() -> argparse.Namespace:
@@ -77,10 +89,12 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--params", default="params.yaml")
     parser.add_argument("--input", default=None)
     parser.add_argument("--output", default="predictions/api_predictions.csv")
-    parser.add_argument("--url", default="http://127.0.0.1:8000/predict")
+    parser.add_argument("--url", default="http://127.0.0.1:18000/predict")
     parser.add_argument("--batch-size", type=int, default=256)
     parser.add_argument("--concurrency", type=int, default=4)
     parser.add_argument("--timeout", type=float, default=60.0)
+    parser.add_argument("--duration", type=float, default=60.0)
+    parser.add_argument("--seed", type=int, default=None)
     return parser.parse_args()
 
 
@@ -97,6 +111,8 @@ def main() -> None:
             batch_size=args.batch_size,
             concurrency=args.concurrency,
             timeout=args.timeout,
+            duration=args.duration,
+            seed=args.seed,
         )
     )
 

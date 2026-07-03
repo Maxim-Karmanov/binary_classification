@@ -30,6 +30,7 @@ METRICS_LOCK = Lock()
 REQUEST_TOTALS: defaultdict[tuple[str, str, str], int] = defaultdict(int)
 REQUEST_LATENCY_BUCKETS: defaultdict[tuple[str, str, str, float | str], int] = defaultdict(int)
 REQUEST_LATENCY_SUMS: defaultdict[tuple[str, str, str], float] = defaultdict(float)
+PREDICTION_TOTALS: defaultdict[int, int] = defaultdict(int)
 
 
 class PredictionRequest(BaseModel):
@@ -113,6 +114,12 @@ def observe_request(method: str, path: str, status: str, latency: float) -> None
         REQUEST_LATENCY_BUCKETS[(*labels, "+Inf")] += 1
 
 
+def observe_predictions(items: list[PredictionItem]) -> None:
+    with METRICS_LOCK:
+        for item in items:
+            PREDICTION_TOTALS[item.y_pred] += 1
+
+
 def metric_label(value: str) -> str:
     return value.replace("\\", "\\\\").replace('"', '\\"').replace("\n", "\\n")
 
@@ -149,6 +156,14 @@ def render_metrics() -> str:
                 f"http_request_duration_seconds_count{{{labels}}} "
                 f"{REQUEST_LATENCY_BUCKETS[(method, path, status, '+Inf')]}"
             )
+        lines.extend(
+            [
+                "# HELP prediction_responses_total Total prediction response items by predicted class.",
+                "# TYPE prediction_responses_total counter",
+            ]
+        )
+        for y_pred, count in sorted(PREDICTION_TOTALS.items()):
+            lines.append(f'prediction_responses_total{{y_pred="{y_pred}"}} {count}')
     return "\n".join(lines) + "\n"
 
 
@@ -177,4 +192,5 @@ async def predict(request: PredictionRequest) -> PredictionResponse:
     state: PredictionState = app.state.prediction_state
     validate_items(request.items, state.required_columns)
     items = await asyncio.to_thread(predict_items, state, request.items)
+    observe_predictions(items)
     return PredictionResponse(items=items)
