@@ -13,13 +13,13 @@ stages:
       size: 65698328
     - path: params.yaml
       hash: md5
-      md5: b4243a5241374c81f5e9d1c178d1a735
-      size: 4634
+      md5: f035f0ee2df9d9eb92f39546fbb39963
+      size: 5510
     - path: src/data
       hash: md5
-      md5: cdde27fc5fdf0c607bac75bc50ea3367.dir
-      size: 5409
-      nfiles: 6
+      md5: 813a52e896612563fa643e0e5c0b918a.dir
+      size: 9003
+      nfiles: 9
     - path: src/pipeline.py
       hash: md5
       md5: e6784b5c760417937a3ee6d37381027c
@@ -54,18 +54,18 @@ stages:
       nfiles: 2
     - path: params.yaml
       hash: md5
-      md5: b4243a5241374c81f5e9d1c178d1a735
-      size: 4634
+      md5: f035f0ee2df9d9eb92f39546fbb39963
+      size: 5510
     - path: src/data
       hash: md5
-      md5: cdde27fc5fdf0c607bac75bc50ea3367.dir
-      size: 5409
-      nfiles: 6
+      md5: 813a52e896612563fa643e0e5c0b918a.dir
+      size: 9003
+      nfiles: 9
     - path: src/features
       hash: md5
-      md5: 7d447021836468171929db4f689e29b9.dir
-      size: 5338
-      nfiles: 4
+      md5: b8f22edac2db1817c3fa479808012771.dir
+      size: 8704
+      nfiles: 6
     - path: src/pipeline.py
       hash: md5
       md5: e6784b5c760417937a3ee6d37381027c
@@ -99,13 +99,13 @@ stages:
       size: 69758665
     - path: params.yaml
       hash: md5
-      md5: b4243a5241374c81f5e9d1c178d1a735
-      size: 4634
+      md5: f035f0ee2df9d9eb92f39546fbb39963
+      size: 5510
     - path: src/data
       hash: md5
-      md5: cdde27fc5fdf0c607bac75bc50ea3367.dir
-      size: 5409
-      nfiles: 6
+      md5: 813a52e896612563fa643e0e5c0b918a.dir
+      size: 9003
+      nfiles: 9
     - path: src/pipeline.py
       hash: md5
       md5: e6784b5c760417937a3ee6d37381027c
@@ -141,27 +141,27 @@ stages:
       size: 55806200
     - path: params.yaml
       hash: md5
-      md5: b4243a5241374c81f5e9d1c178d1a735
-      size: 4634
+      md5: f035f0ee2df9d9eb92f39546fbb39963
+      size: 5510
     - path: src/data
       hash: md5
-      md5: cdde27fc5fdf0c607bac75bc50ea3367.dir
-      size: 5409
-      nfiles: 6
+      md5: 813a52e896612563fa643e0e5c0b918a.dir
+      size: 9003
+      nfiles: 9
     - path: src/pipeline.py
       hash: md5
       md5: e6784b5c760417937a3ee6d37381027c
       size: 1196
     - path: src/report
       hash: md5
-      md5: ae0d2cfa76f89ed1e162933e0a06fb72.dir
-      size: 2381
-      nfiles: 4
+      md5: f2715aa59cdd01f2da7e79706e3be27b.dir
+      size: 4014
+      nfiles: 6
     - path: src/train
       hash: md5
-      md5: 67938a724ff2a095119305250242896d.dir
-      size: 43009
-      nfiles: 4
+      md5: 796627340ef0fe0fd25a1d46dac1c736.dir
+      size: 66522
+      nfiles: 6
     params:
       params.yaml:
         artifacts:
@@ -185,7 +185,7 @@ stages:
           id_column: id
         models:
           logistic_regression:
-            enabled: true
+            enabled: false
             search: grid
             preprocessor: linear
             estimator:
@@ -238,7 +238,7 @@ stages:
           decision_tree:
             enabled: false
             search: random
-            n_iter: 12
+            n_iter: 5
             preprocessor: tree
             estimator:
               random_state: 42
@@ -330,7 +330,7 @@ stages:
               - 5
               - 7
           lightgbm:
-            enabled: false
+            enabled: true
             search: random
             n_iter: 10
             preprocessor: native
@@ -417,12 +417,12 @@ stages:
         project:
           random_state: 42
         training:
-          search_n_jobs: 1
+          search_n_jobs: 2
           pre_dispatch: 2*n_jobs
           error_score: raise
           return_train_score: false
           verbose: 1
-          default_random_search_n_iter: 12
+          default_random_search_n_iter: 5
         validation:
           scoring: roc_auc
           cv:
@@ -431,29 +431,29 @@ stages:
     outs:
     - path: artifacts
       hash: md5
-      md5: c7bd47eef362086db6ea92a8ae45f44e.dir
-      size: 8411
+      md5: 6542d7ecaf966cd84b47ec7708711d95.dir
+      size: 5426760
       nfiles: 2
     - path: reports/leaderboard.csv
       hash: md5
-      md5: 67a48085185711369db99784d385650f
-      size: 268
+      md5: e55e4ee026d8d5d0ce947750d98b2ed1
+      size: 364
     - path: reports/search
       hash: md5
-      md5: 0ed869922598c05d1ebad10f049a020c.dir
-      size: 2747
+      md5: 471f9defc9a4cbb82043f69c36d883c5.dir
+      size: 3382
       nfiles: 1
   evaluate:
     cmd: python src/pipeline.py evaluate --params params.yaml
     deps:
     - path: artifacts/best_model.joblib
       hash: md5
-      md5: 18ddcae61e640ebcef9907c0003cee96
-      size: 7350
+      md5: 916f8a47bd0fdbaf841e991fbfccf979
+      size: 5425590
     - path: artifacts/best_model.json
       hash: md5
-      md5: 900945d2d7f62f6f04a8a5b28a3c004f
-      size: 1061
+      md5: dbe2db3a164f92062e3ae910779030a8
+      size: 1170
     - path: data/features/inference.csv
       hash: md5
       md5: acb41e5a67a05a9b56012ebd5a8a15e1
@@ -464,27 +464,27 @@ stages:
       size: 13952652
     - path: params.yaml
       hash: md5
-      md5: b4243a5241374c81f5e9d1c178d1a735
-      size: 4634
+      md5: f035f0ee2df9d9eb92f39546fbb39963
+      size: 5510
     - path: src/data
       hash: md5
-      md5: cdde27fc5fdf0c607bac75bc50ea3367.dir
-      size: 5409
-      nfiles: 6
+      md5: 813a52e896612563fa643e0e5c0b918a.dir
+      size: 9003
+      nfiles: 9
     - path: src/evaluate
       hash: md5
-      md5: 89eeaddf841c399570b36b981539c11b.dir
-      size: 7209
-      nfiles: 4
+      md5: ecc3bfe0fe7d036c495cccbaa5d420d3.dir
+      size: 11650
+      nfiles: 6
     - path: src/pipeline.py
       hash: md5
       md5: e6784b5c760417937a3ee6d37381027c
       size: 1196
     - path: src/train
       hash: md5
-      md5: 67938a724ff2a095119305250242896d.dir
-      size: 43009
-      nfiles: 4
+      md5: 796627340ef0fe0fd25a1d46dac1c736.dir
+      size: 66522
+      nfiles: 6
     params:
       params.yaml:
         artifacts:
@@ -514,10 +514,10 @@ stages:
     outs:
     - path: predictions
       hash: md5
-      md5: 46b5deb0f3d9dc37e030fc953df35458.dir
-      size: 7459946
+      md5: ee1bf13a2c37873aeb93da83648072fb.dir
+      size: 7786510
       nfiles: 1
     - path: reports/metrics.json
       hash: md5
-      md5: 9cf36d323989c810a8aab2c9e2f63cd9
-      size: 245
+      md5: 4ad4e9213b796eed79b1e40a818d3679
+      size: 234
