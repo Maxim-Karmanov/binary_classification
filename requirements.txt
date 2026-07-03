@@ -1,4 +1,6 @@
 dvc[s3]>=3.60.0
+fastapi>=0.116.0
+httpx>=0.28.0
 scikit-learn>=1.7.1
 pandas>=2.3.0
 numpy>=2.1.0
@@ -7,5 +9,5 @@ joblib>=1.5.0
 scipy>=1.14.0
 catboost>=1.2.8
 lightgbm>=4.6.0
+uvicorn[standard]>=0.35.0
 xgboost>=3.1.0
-
