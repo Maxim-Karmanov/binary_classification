@@ -17,6 +17,18 @@
 - `reports/leaderboard.csv` - per-model cross-validation leaderboard
 - `predictions/predictions.csv` - `id`, `y_pred`, `y_score`
 
+## Experiments
+
+Results from `dvc exp show`:
+
+| Experiment | Created | Best model | Best CV ROC AUC | Test ROC AUC | Random search n_iter | Search jobs |
+|---|---:|---|---:|---:|---:|---:|
+| workspace | - | catboost | 0.96575 | 0.96630 | 5 | 2 |
+| experiment-dummy | Jul 02, 2026 | logistic_regression | 0.94267 | 0.94327 | 12 | 1 |
+| ef13f42 [jural-pith] | 11:18 AM | catboost | 0.96575 | 0.96630 | 5 | 2 |
+| c40b8e1 [dowie-flea] | 10:55 AM | xgboost | 0.96779 | 0.96810 | 5 | 2 |
+| 87792c6 [folio-digs] | 10:51 AM | lightgbm | 0.96845 | 0.96881 | 5 | 2 |
+
 ## Notes
 
 - `train.csv` is used for `StratifiedKFold` model selection with `ROC AUC`.
