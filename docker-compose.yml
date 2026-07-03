@@ -1,4 +1,13 @@
 services:
+  api:
+    build: .
+    container_name: prediction-api
+    ports:
+      - "18000:8000"
+    volumes:
+      - .:/app
+    command: python -m uvicorn main:app --host 0.0.0.0 --port 8000 --access-log
+
   minio:
     image: minio/minio:latest
     container_name: local-minio
@@ -26,5 +35,58 @@ services:
       /usr/bin/mc anonymous set none local/$$DVC_BUCKET;
       "
 
+  loki:
+    image: grafana/loki:3.0.0
+    container_name: local-loki
+    ports:
+      - "3100:3100"
+    command: -config.file=/etc/loki/local-config.yaml
+    volumes:
+      - loki-data:/loki
+
+  promtail:
+    image: grafana/promtail:3.0.0
+    container_name: local-promtail
+    depends_on:
+      - loki
+      - api
+    command: -config.file=/etc/promtail/config.yml
+    volumes:
+      - ./observability/promtail.yml:/etc/promtail/config.yml:ro
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+
+  prometheus:
+    image: prom/prometheus:v2.52.0
+    container_name: local-prometheus
+    depends_on:
+      - api
+    ports:
+      - "9090:9090"
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+    volumes:
+      - ./observability/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus-data:/prometheus
+
+  grafana:
+    image: grafana/grafana:11.0.0
+    container_name: local-grafana
+    depends_on:
+      - prometheus
+      - loki
+    ports:
+      - "3000:3000"
+    environment:
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Admin
+      GF_AUTH_BASIC_ENABLED: "false"
+    volumes:
+      - grafana-data:/var/lib/grafana
+      - ./observability/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./observability/grafana/dashboards:/var/lib/grafana/dashboards:ro
+
 volumes:
   minio-data:
+  loki-data:
+  prometheus-data:
+  grafana-data:

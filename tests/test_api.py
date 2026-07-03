@@ -56,11 +56,17 @@ class ApiTest(unittest.TestCase):
                     },
                 )
                 missing_response = client.post("/predict", json={"items": [{"id": 1}]})
+                metrics_response = client.get("/metrics")
 
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.json(), {"items": [{"id": 1, "y_pred": 1, "y_score": 0.8}]})
         self.assertEqual(missing_response.status_code, 422)
         self.assertIn("missing_fields", missing_response.json()["detail"])
+        self.assertEqual(metrics_response.status_code, 200)
+        metrics = metrics_response.text
+        self.assertIn('http_requests_total{method="POST",path="/predict",status="200"}', metrics)
+        self.assertIn('http_requests_total{method="POST",path="/predict",status="422"}', metrics)
+        self.assertIn('http_request_duration_seconds_bucket{method="POST",path="/predict",status="200"', metrics)
 
 
 if __name__ == "__main__":

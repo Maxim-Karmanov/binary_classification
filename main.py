@@ -4,13 +4,16 @@ import asyncio
 import json
 import sys
 from contextlib import asynccontextmanager
+from collections import defaultdict
 from dataclasses import dataclass
 from pathlib import Path
+from threading import Lock
+from time import perf_counter
 from typing import Any
 
 import joblib
 import pandas as pd
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request, Response
 from pydantic import BaseModel, Field
 
 ROOT = Path(__file__).resolve().parent
@@ -21,6 +24,12 @@ if str(SRC) not in sys.path:
 from data.io import load_params  # noqa: E402
 from evaluate.stage import get_positive_class_scores  # noqa: E402
 from features.stage import prepare_model_frame  # noqa: E402
+
+LATENCY_BUCKETS = (0.005, 0.01, 0.025, 0.05, 0.1, 0.25, 0.5, 1.0, 2.5, 5.0, 10.0)
+METRICS_LOCK = Lock()
+REQUEST_TOTALS: defaultdict[tuple[str, str, str], int] = defaultdict(int)
+REQUEST_LATENCY_BUCKETS: defaultdict[tuple[str, str, str, float | str], int] = defaultdict(int)
+REQUEST_LATENCY_SUMS: defaultdict[tuple[str, str, str], float] = defaultdict(float)
 
 
 class PredictionRequest(BaseModel):
@@ -91,6 +100,76 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(title="Binary Classification Prediction API", lifespan=lifespan)
+
+
+def observe_request(method: str, path: str, status: str, latency: float) -> None:
+    labels = (method, path, status)
+    with METRICS_LOCK:
+        REQUEST_TOTALS[labels] += 1
+        REQUEST_LATENCY_SUMS[labels] += latency
+        for bucket in LATENCY_BUCKETS:
+            if latency <= bucket:
+                REQUEST_LATENCY_BUCKETS[(*labels, bucket)] += 1
+        REQUEST_LATENCY_BUCKETS[(*labels, "+Inf")] += 1
+
+
+def metric_label(value: str) -> str:
+    return value.replace("\\", "\\\\").replace('"', '\\"').replace("\n", "\\n")
+
+
+def render_metrics() -> str:
+    lines = [
+        "# HELP http_requests_total Total HTTP requests.",
+        "# TYPE http_requests_total counter",
+    ]
+    with METRICS_LOCK:
+        for (method, path, status), count in sorted(REQUEST_TOTALS.items()):
+            labels = f'method="{metric_label(method)}",path="{metric_label(path)}",status="{status}"'
+            lines.append(f"http_requests_total{{{labels}}} {count}")
+
+        lines.extend(
+            [
+                "# HELP http_request_duration_seconds HTTP request latency in seconds.",
+                "# TYPE http_request_duration_seconds histogram",
+            ]
+        )
+        for method, path, status in sorted(REQUEST_LATENCY_SUMS):
+            labels = f'method="{metric_label(method)}",path="{metric_label(path)}",status="{status}"'
+            for bucket in (*LATENCY_BUCKETS, "+Inf"):
+                bucket_labels = f'{labels},le="{bucket}"'
+                lines.append(
+                    f"http_request_duration_seconds_bucket{{{bucket_labels}}} "
+                    f"{REQUEST_LATENCY_BUCKETS[(method, path, status, bucket)]}"
+                )
+            lines.append(
+                f"http_request_duration_seconds_sum{{{labels}}} "
+                f"{REQUEST_LATENCY_SUMS[(method, path, status)]}"
+            )
+            lines.append(
+                f"http_request_duration_seconds_count{{{labels}}} "
+                f"{REQUEST_LATENCY_BUCKETS[(method, path, status, '+Inf')]}"
+            )
+    return "\n".join(lines) + "\n"
+
+
+@app.middleware("http")
+async def collect_metrics(request: Request, call_next):
+    if request.url.path == "/metrics":
+        return await call_next(request)
+
+    start = perf_counter()
+    status = "500"
+    try:
+        response = await call_next(request)
+        status = str(response.status_code)
+        return response
+    finally:
+        observe_request(request.method, request.url.path, status, perf_counter() - start)
+
+
+@app.get("/metrics", include_in_schema=False)
+def metrics() -> Response:
+    return Response(render_metrics(), media_type="text/plain; version=0.0.4; charset=utf-8")
 
 
 @app.post("/predict", response_model=PredictionResponse)
