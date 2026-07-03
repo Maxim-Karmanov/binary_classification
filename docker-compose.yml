@@ -60,6 +60,7 @@ services:
     container_name: local-prometheus
     depends_on:
       - api
+      - node-exporter
     ports:
       - "9090:9090"
     command:
@@ -67,6 +68,10 @@ services:
     volumes:
       - ./observability/prometheus.yml:/etc/prometheus/prometheus.yml:ro
       - prometheus-data:/prometheus
+
+  node-exporter:
+    image: prom/node-exporter:v1.8.1
+    container_name: local-node-exporter
 
   grafana:
     image: grafana/grafana:11.0.0

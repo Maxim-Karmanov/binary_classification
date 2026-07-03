@@ -1,0 +1,95 @@
+{"kind":"deck","id":"pr/zfflhm","name":"Deck"}
+{"kind":"layout","layoutId":"57d289b1-a75f-42e9-a0d4-825f82e0c743","name":"Master","type":"master"}
+{"kind":"layout","layoutId":"cc13f28b-a6ec-44f7-9abe-03d261607172","name":"Title Slide","type":"title"}
+{"kind":"slide","id":"sl/wu5hgc","slide":1,"title":"ML-система для банковской маркетинговой кампании","textShapes":6}
+{"kind":"textbox","id":"sh/rmhk3q5o","slide":1,"text":"ML-система для банковской маркетинговой кампании","textPreview":"ML-система для банковской маркетинговой кампании","textChars":48,"textLines":1,"bbox":[41,120,1000,180]}
+{"kind":"textbox","id":"sh/g7adsji5","slide":1,"text":"Бинарная классификация клиента: совершит целевое действие или нет","textPreview":"Бинарная классификация клиента: совершит целевое действие или нет","textChars":65,"textLines":1,"bbox":[41,322,760,72]}
+{"kind":"shape","id":"sh/9s36hcrm","slide":1,"bbox":[864,109,375,416]}
+{"kind":"textbox","id":"sh/yd0z6103","slide":1,"text":"Цель","textPreview":"Цель","textChars":4,"textLines":1,"bbox":[904,160,295,34]}
+{"kind":"textbox","id":"sh/rytsvu9k","slide":1,"text":"Снизить потери маркетингового бюджета: приоритизировать клиентов с высокой вероятностью отклика.","textPreview":"Снизить потери маркетингового бюджета: приоритизировать клиентов с высокой вероятностью отклика.","textChars":96,"textLines":1,"bbox":[904,216,290,168]}
+{"kind":"textbox","id":"sh/gfmlkjm1","slide":1,"text":"Kaggle Playground S5E8","textPreview":"Kaggle Playground S5E8","textChars":22,"textLines":1,"bbox":[41,610,420,32]}
+{"kind":"textbox","id":"sh/90je9cvi","slide":1,"text":"1","textPreview":"1","textChars":1,"textLines":1,"bbox":[1184,660,54,24]}
+{"kind":"notes","id":"nt/wu5hgc","slide":1,"text":""}
+{"kind":"slide","id":"sl/qd0nhn","slide":2,"title":"Данные описывают контакт с клиентом и его историю","textShapes":11}
+{"kind":"textbox","id":"sh/d8v6psfi","slide":2,"text":"Данные описывают контакт с клиентом и его историю","textPreview":"Данные описывают контакт с клиентом и его историю","textChars":49,"textLines":1,"bbox":[41,36,930,96]}
+{"kind":"textbox","id":"sh/6hcrmhk3","slide":2,"text":"2","textPreview":"2","textChars":1,"textLines":1,"bbox":[1184,660,54,24]}
+{"kind":"shape","id":"sh/z25kb6xk","slide":2,"bbox":[41,213,271,279]}
+{"kind":"textbox","id":"sh/ovahoza1","slide":2,"text":"750 000","textPreview":"750 000","textChars":7,"textLines":1,"bbox":[66,242,220,80]}
+{"kind":"textbox","id":"sh/dg7adsji","slide":2,"text":"строк в EDA-отчете","textPreview":"строк в EDA-отчете","textChars":18,"textLines":1,"bbox":[66,382,220,70]}
+{"kind":"shape","id":"sh/6tovahoz","slide":2,"bbox":[350,213,271,279]}
+{"kind":"textbox","id":"sh/vahoza1g","slide":2,"text":"17","textPreview":"17","textChars":2,"textLines":1,"bbox":[375,242,220,80]}
+{"kind":"textbox","id":"sh/o7qpg3ex","slide":2,"text":"исходных колонок","textPreview":"исходных колонок","textChars":16,"textLines":1,"bbox":[375,382,220,70]}
+{"kind":"shape","id":"sh/dsji5sne","slide":2,"bbox":[659,213,271,279]}
+{"kind":"textbox","id":"sh/pwb2hwfy","slide":2,"text":"0","textPreview":"0","textChars":1,"textLines":1,"bbox":[684,242,220,80]}
+{"kind":"textbox","id":"sh/0bi9s36h","slide":2,"text":"пропусков","textPreview":"пропусков","textChars":9,"textLines":1,"bbox":[684,382,220,70]}
+{"kind":"shape","id":"sh/7qpg3ex0","slide":2,"bbox":[968,213,271,279]}
+{"kind":"textbox","id":"sh/i5sneloj","slide":2,"text":"12,1%","textPreview":"12,1%","textChars":5,"textLines":1,"bbox":[993,242,220,80]}
+{"kind":"textbox","id":"sh/p4r65wju","slide":2,"text":"доля положительного класса","textPreview":"доля положительного класса","textChars":26,"textLines":1,"bbox":[993,382,220,70]}
+{"kind":"textbox","id":"sh/wjudg7ad","slide":2,"text":"Таргет y: 1, если клиент совершил целевое действие, иначе 0.","textPreview":"Таргет y: 1, если клиент совершил целевое действие, иначе 0.","textChars":60,"textLines":1,"bbox":[41,565,860,60]}
+{"kind":"notes","id":"nt/qd0nhn","slide":2,"text":""}
+{"kind":"slide","id":"sl/ozf4ox","slide":3,"title":"Признаки объединяют профиль, контакт и прошлые кампании","textShapes":11}
+{"kind":"textbox","id":"sh/u18jqh0f","slide":3,"text":"Признаки объединяют профиль, контакт и прошлые кампании","textPreview":"Признаки объединяют профиль, контакт и прошлые кампании","textChars":55,"textLines":1,"bbox":[41,36,930,96]}
+{"kind":"textbox","id":"sh/1orytsvu","slide":3,"text":"3","textPreview":"3","textChars":1,"textLines":1,"bbox":[1184,660,54,24]}
+{"kind":"shape","id":"sh/c7u54zid","slide":3,"bbox":[41,170,271,356]}
+{"kind":"textbox","id":"sh/judg7ads","slide":3,"text":"Профиль клиента","textPreview":"Профиль клиента","textChars":15,"textLines":1,"bbox":[66,200,220,60]}
+{"kind":"textbox","id":"sh/u9knih4b","slide":3,"text":"age\njob\nmarital\neducation\nbalance","textPreview":"age | job | marital | education | balance","textChars":33,"textLines":5,"bbox":[66,292,220,184]}
+{"kind":"shape","id":"sh/1032lszq","slide":3,"bbox":[350,170,271,356]}
+{"kind":"textbox","id":"sh/cfa9w3m9","slide":3,"text":"Кредитная нагрузка","textPreview":"Кредитная нагрузка","textChars":18,"textLines":1,"bbox":[375,200,220,60]}
+{"kind":"textbox","id":"sh/nyd0z610","slide":3,"text":"default\nhousing\nloan\nbalance_negative","textPreview":"default | housing | loan | balance_negative","textChars":37,"textLines":4,"bbox":[375,292,220,184]}
+{"kind":"shape","id":"sh/udg7adsj","slide":3,"bbox":[659,170,271,356]}
+{"kind":"textbox","id":"sh/czed8v6p","slide":3,"text":"Текущий контакт","textPreview":"Текущий контакт","textChars":15,"textLines":1,"bbox":[684,200,220,60]}
+{"kind":"textbox","id":"sh/5kb6xkf6","slide":3,"text":"contact\nday\nmonth\nduration\ncampaign","textPreview":"contact | day | month | duration | campaign","textChars":35,"textLines":5,"bbox":[684,292,220,184]}
+{"kind":"shape","id":"sh/ytsvu9kn","slide":3,"bbox":[968,170,271,356]}
+{"kind":"textbox","id":"sh/neloj2t8","slide":3,"text":"История контактов","textPreview":"История контактов","textChars":17,"textLines":1,"bbox":[993,200,220,60]}
+{"kind":"textbox","id":"sh/cbulwval","slide":3,"text":"previous\npoutcome\nwas_previously_\ncontacted\npdays_value","textPreview":"previous | poutcome | was_previously_ | contacted | pdays_value","textChars":55,"textLines":5,"bbox":[993,292,220,184]}
+{"kind":"textbox","id":"sh/5sneloj2","slide":3,"text":"Feature engineering добавляет признаки для отрицательного баланса, неизвестного образования и факта предыдущего контакта; id не используется в модели.","textPreview":"Feature engineering добавляет признаки для отрицательного баланса, неизвестного образования и факта предыдущего контакта; id не используе...","textChars":150,"textLines":1,"bbox":[41,565,1050,58]}
+{"kind":"notes","id":"nt/ozf4ox","slide":3,"text":""}
+{"kind":"slide","id":"sl/4a46c3","slide":4,"title":"Архитектура закрывает полный путь от данных до мониторинга API","textShapes":13}
+{"kind":"textbox","id":"sh/nqxs72x4","slide":4,"text":"Архитектура закрывает полный путь от данных до мониторинга API","textPreview":"Архитектура закрывает полный путь от данных до мониторинга API","textChars":62,"textLines":1,"bbox":[41,36,930,96]}
+{"kind":"textbox","id":"sh/cbulwval","slide":4,"text":"4","textPreview":"4","textChars":1,"textLines":1,"bbox":[1184,660,54,24]}
+{"kind":"shape","id":"sh/5sneloj2","slide":4,"bbox":[41,218,200,250]}
+{"kind":"textbox","id":"sh/ytsvu9kn","slide":4,"text":"DVC","textPreview":"DVC","textChars":3,"textLines":1,"bbox":[61,246,160,44]}
+{"kind":"textbox","id":"sh/neloj2t8","slide":4,"text":"data_load\nfeaturize\nsplit","textPreview":"data_load | featurize | split","textChars":25,"textLines":3,"bbox":[61,322,160,110]}
+{"kind":"shape","id":"sh/czed8v6p","slide":4,"bbox":[251,340,52,2]}
+{"kind":"shape","id":"sh/5kb6xkf6","slide":4,"bbox":[281,218,200,250]}
+{"kind":"textbox","id":"sh/yhgn29gr","slide":4,"text":"Обучение","textPreview":"Обучение","textChars":8,"textLines":1,"bbox":[301,246,160,44]}
+{"kind":"textbox","id":"sh/n29gr2p8","slide":4,"text":"LightGBM\nRandomized\nSearchCV\nROC AUC","textPreview":"LightGBM | Randomized | SearchCV | ROC AUC","textChars":36,"textLines":4,"bbox":[301,322,160,110]}
+{"kind":"shape","id":"sh/fyxobm58","slide":4,"bbox":[491,340,52,2]}
+{"kind":"shape","id":"sh/qd4vmtwr","slide":4,"bbox":[521,218,200,250]}
+{"kind":"textbox","id":"sh/x4nap4r6","slide":4,"text":"Evaluate","textPreview":"Evaluate","textChars":8,"textLines":1,"bbox":[541,246,160,44]}
+{"kind":"textbox","id":"sh/8jqh0fep","slide":4,"text":"metrics.json\nleaderboard.csv\npredictions.csv","textPreview":"metrics.json | leaderboard.csv | predictions.csv","textChars":44,"textLines":3,"bbox":[541,322,160,110]}
+{"kind":"shape","id":"sh/fa9w3m94","slide":4,"bbox":[731,340,52,2]}
+{"kind":"shape","id":"sh/qpg3ex0n","slide":4,"bbox":[761,218,200,250]}
+{"kind":"textbox","id":"sh/xczed8v6","slide":4,"text":"Serve","textPreview":"Serve","textChars":5,"textLines":1,"bbox":[781,246,160,44]}
+{"kind":"textbox","id":"sh/8v6psfil","slide":4,"text":"FastAPI /predict\nbatch inference","textPreview":"FastAPI /predict | batch inference","textChars":32,"textLines":2,"bbox":[781,322,160,110]}
+{"kind":"shape","id":"sh/je9cvixc","slide":4,"bbox":[971,340,52,2]}
+{"kind":"shape","id":"sh/qtcj6tov","slide":4,"bbox":[1001,218,200,250]}
+{"kind":"textbox","id":"sh/u54zidon","slide":4,"text":"Observe","textPreview":"Observe","textChars":7,"textLines":1,"bbox":[1021,246,160,44]}
+{"kind":"textbox","id":"sh/nqxs72x4","slide":4,"text":"Prometheus\nLoki\nGrafana","textPreview":"Prometheus | Loki | Grafana","textChars":23,"textLines":3,"bbox":[1021,322,160,110]}
+{"kind":"textbox","id":"sh/cbulwval","slide":4,"text":"MinIO хранит DVC-артефакты, Docker Compose поднимает API, MinIO, Prometheus, Loki, Promtail и Grafana одной средой.","textPreview":"MinIO хранит DVC-артефакты, Docker Compose поднимает API, MinIO, Prometheus, Loki, Promtail и Grafana одной средой.","textChars":115,"textLines":1,"bbox":[41,548,1060,66]}
+{"kind":"notes","id":"nt/4a46c3","slide":4,"text":""}
+{"kind":"slide","id":"sl/kdgukq","slide":5,"title":"Тестирование показывает устойчивое качество модели","textShapes":9}
+{"kind":"textbox","id":"sh/bi9s36hc","slide":5,"text":"Тестирование показывает устойчивое качество модели","textPreview":"Тестирование показывает устойчивое качество модели","textChars":50,"textLines":1,"bbox":[41,36,930,96]}
+{"kind":"textbox","id":"sh/032lszqt","slide":5,"text":"5","textPreview":"5","textChars":1,"textLines":1,"bbox":[1184,660,54,24]}
+{"kind":"shape","id":"sh/tovahoza","slide":5,"bbox":[41,180,271,305]}
+{"kind":"shape","id":"sh/i9s36hcr","slide":5,"bbox":[350,180,271,305]}
+{"kind":"textbox","id":"sh/bulwval8","slide":5,"text":"0,96845","textPreview":"0,96845","textChars":7,"textLines":1,"bbox":[66,220,220,80]}
+{"kind":"textbox","id":"sh/0fepkzup","slide":5,"text":"CV ROC AUC\nStratifiedKFold","textPreview":"CV ROC AUC | StratifiedKFold","textChars":26,"textLines":2,"bbox":[66,370,220,76]}
+{"kind":"textbox","id":"sh/p0bi9s36","slide":5,"text":"0,96881","textPreview":"0,96881","textChars":7,"textLines":1,"bbox":[375,220,220,80]}
+{"kind":"textbox","id":"sh/idonyd0z","slide":5,"text":"Test ROC AUC\n150 000 строк","textPreview":"Test ROC AUC | 150 000 строк","textChars":26,"textLines":2,"bbox":[375,370,220,76]}
+{"kind":"textbox","id":"sh/byhgn29g","slide":5,"text":"0,9688","textPreview":"0,9688","textChars":6,"textLines":1,"bbox":[685,196,220,84]}
+{"kind":"textbox","id":"sh/ra5gbq1o","slide":5,"text":"ROC AUC на отложенной тестовой выборке","textPreview":"ROC AUC на отложенной тестовой выборке","textChars":38,"textLines":1,"bbox":[685,300,350,70]}
+{"kind":"textbox","id":"sh/2p8nqxs7","slide":5,"text":"• 600 000 строк в обучении, 150 000 в тесте\n• Лучшая модель: LightGBM\n• CV и test метрики практически совпадают","textPreview":"• 600 000 строк в обучении, 150 000 в тесте | • Лучшая модель: LightGBM | • CV и test метрики практически совпадают","textChars":111,"textLines":3,"bbox":[685,415,480,150]}
+{"kind":"notes","id":"nt/kdgukq","slide":5,"text":""}
+{"kind":"slide","id":"sl/n44c3p","slide":6,"title":"Бизнес может ранжировать клиентов вместо массового обзвона","textShapes":8}
+{"kind":"textbox","id":"sh/ed8bat47","slide":6,"text":"Бизнес может ранжировать клиентов вместо массового обзвона","textPreview":"Бизнес может ранжировать клиентов вместо массового обзвона","textChars":58,"textLines":1,"bbox":[41,36,930,96]}
+{"kind":"textbox","id":"sh/l0rqd4vm","slide":6,"text":"6","textPreview":"6","textChars":1,"textLines":1,"bbox":[1184,660,54,24]}
+{"kind":"textbox","id":"sh/wfyxobm5","slide":6,"text":"Модель дает y_score, поэтому кампанию можно запускать по приоритетам: сначала клиенты с максимальной вероятностью отклика.","textPreview":"Модель дает y_score, поэтому кампанию можно запускать по приоритетам: сначала клиенты с максимальной вероятностью отклика.","textChars":122,"textLines":1,"bbox":[41,165,760,110]}
+{"kind":"shape","id":"sh/36hcrmhk","slide":6,"bbox":[864,160,375,165]}
+{"kind":"textbox","id":"sh/eloj2t83","slide":6,"text":"Что уже готово","textPreview":"Что уже готово","textChars":14,"textLines":1,"bbox":[894,186,315,34]}
+{"kind":"textbox","id":"sh/lc7u54zi","slide":6,"text":"Воспроизводимое обучение, batch API, метрики, логи и Grafana dashboard.","textPreview":"Воспроизводимое обучение, batch API, метрики, логи и Grafana dashboard.","textChars":71,"textLines":1,"bbox":[894,238,315,70]}
+{"kind":"shape","id":"sh/wra5gbq1","slide":6,"bbox":[41,390,1198,190]}
+{"kind":"textbox","id":"sh/7adsji5s","slide":6,"text":"Следующие шаги","textPreview":"Следующие шаги","textChars":14,"textLines":1,"bbox":[76,420,360,34]}
+{"kind":"textbox","id":"sh/epkzupwb","slide":6,"text":"• A/B-тесты для проверки бизнес-эффекта\n• Мониторинг data drift и concept drift через Evidently\n• Теневое развертывание новой модели при падении метрики","textPreview":"• A/B-тесты для проверки бизнес-эффекта | • Мониторинг data drift и concept drift через Evidently | • Теневое развертывание новой модели ...","textChars":152,"textLines":3,"bbox":[76,475,560,82]}
+{"kind":"textbox","id":"sh/8jqh0fep","slide":6,"text":"• Конвертация модели в ONNX для ускорения инференса\n• Fallback-модель для надежности системы","textPreview":"• Конвертация модели в ONNX для ускорения инференса | • Fallback-модель для надежности системы","textChars":92,"textLines":2,"bbox":[690,475,500,70]}
+{"kind":"notes","id":"nt/n44c3p","slide":6,"text":""}

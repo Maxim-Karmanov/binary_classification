@@ -27,3 +27,7 @@ _Avoid_: submission, score dump, test output
 **Prediction Response**:
 The online prediction result returned for each observation in a Prediction Request, containing the observation id, predicted class, and positive-class score.
 _Avoid_: API output, response row, online result
+
+**Data Drift**:
+A detected change in feature distributions between the Training Dataset and the Inference Dataset that can make prediction quality less reliable.
+_Avoid_: dataset mismatch, feature shift, test drift
